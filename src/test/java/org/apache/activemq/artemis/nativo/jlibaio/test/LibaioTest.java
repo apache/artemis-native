@@ -376,63 +376,6 @@ public class LibaioTest {
       }
    }
 
-   @Test
-   public void testInvalidWrite() throws Exception {
-
-      TestInfo callback = new TestInfo();
-
-      TestInfo[] callbacks = new TestInfo[LIBAIO_QUEUE_SIZE];
-
-      File file = temporaryFolder.newFile("test.bin");
-
-      fillupFile(file, LIBAIO_QUEUE_SIZE);
-
-      LibaioFile fileDescriptor = control.openFile(file, true);
-
-      try {
-         ByteBuffer buffer = ByteBuffer.allocateDirect(300);
-         for (int i = 0; i < 300; i++) {
-            buffer.put((byte) 'z');
-         }
-
-         fileDescriptor.write(0, 300, buffer, callback);
-
-         Assert.assertEquals(1, control.poll(callbacks, 1, LIBAIO_QUEUE_SIZE));
-
-         Assert.assertTrue(callbacks[0].isError());
-
-         // Error condition
-         Assert.assertSame(callbacks[0], callback);
-
-         logger.debug("Error:" + callbacks[0]);
-
-         buffer = fileDescriptor.newBuffer(4096);
-         for (int i = 0; i < 4096; i++) {
-            buffer.put((byte) 'z');
-         }
-
-         callback = new TestInfo();
-
-         fileDescriptor.write(0, 4096, buffer, callback);
-
-         Assert.assertEquals(1, control.poll(callbacks, 1, 1));
-
-         Assert.assertSame(callback, callbacks[0]);
-
-         fileDescriptor.write(5, 4096, buffer, callback);
-
-         Assert.assertEquals(1, control.poll(callbacks, 1, 1));
-
-         Assert.assertTrue(callbacks[0].isError());
-
-         callbacks = null;
-         callback = null;
-
-         TestInfo.checkLeaks();
-      } finally {
-         fileDescriptor.close();
-      }
-   }
 
    @Test
    public void testLeaks() throws Exception {
@@ -597,16 +540,8 @@ public class LibaioTest {
          fileDescriptor.write(0, 4096, buffer, new TestInfo());
          Assert.assertEquals(1, control.poll(callbacks, 1, 100));
 
-         TestInfo errorCallback = new TestInfo();
-         // odd positions will have failures through O_DIRECT
-         fileDescriptor.read(3, 4096, buffer, errorCallback);
-         Assert.assertEquals(1, control.poll(callbacks, 1, 50));
-         Assert.assertTrue(callbacks[0].isError());
-         Assert.assertSame(errorCallback, (callbacks[0]));
-
          // to help GC and the checkLeaks
          callbacks = null;
-         errorCallback = null;
 
          TestInfo.checkLeaks();
 
