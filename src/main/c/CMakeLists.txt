@@ -14,7 +14,7 @@
 # limitations under the License.
 
 
-CMAKE_MINIMUM_REQUIRED(VERSION 2.6)
+CMAKE_MINIMUM_REQUIRED(VERSION 3.25)
 
 PROJECT(artemis-native)
 SET(${PROJECT_NAME}_MAJOR_VERSION 1)
@@ -40,7 +40,10 @@ set(ARTEMIS_LIB_NAME artemis-native-64)
 if (CMAKE_SIZEOF_VOID_P EQUAL 4)
     set(ARTEMIS_LIB_NAME artemis-native-32)
 endif()
-if (CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64")
+if ((CMAKE_SIZEOF_VOID_P EQUAL 4) AND (CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64"))
+    # 32-bit compiler on 64-bit kernel (e.g., i386 container on amd64 host)
+    set(ARTEMIS_LIB_DIR lib/linux-i686)
+elseif (CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64")
     set(ARTEMIS_LIB_DIR lib/linux-amd64)
 else()
     set(ARTEMIS_LIB_DIR lib/linux-${CMAKE_SYSTEM_PROCESSOR})
@@ -63,9 +66,17 @@ if (ARTEMIS_CROSS_COMPILE)
     # The Cmake variable CMAKE_FIND_ROOT_PATH cannot be set via CLI, so we have to use a separate variable and then
     # set it to that value. We use ARTEMIS_CROSS_COMPILE_ROOT_PATH for that.
     set(CMAKE_FIND_ROOT_PATH ${ARTEMIS_CROSS_COMPILE_ROOT_PATH})
+    set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 endif()
 
-find_library(LIBAIO_LIB NAMES aio)
+if (ARTEMIS_CROSS_COMPILE)
+    set(LIBAIO_LIB "${ARTEMIS_CROSS_COMPILE_ROOT_PATH}/libaio.so")
+    if (NOT EXISTS ${LIBAIO_LIB})
+        message(FATAL_ERROR "32-bit libaio not found at ${LIBAIO_LIB}")
+    endif()
+else()
+    find_library(LIBAIO_LIB NAMES aio)
+endif()
 message(STATUS "Using the following libaio library for linking: ${LIBAIO_LIB}")
 
 INCLUDE_DIRECTORIES(. ${JNI_INCLUDE_DIRS} ../../../target/include)

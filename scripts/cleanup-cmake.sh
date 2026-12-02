@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Licensed to the Apache Software Foundation (ASF) under one
 # or more contributor license agreements.  See the NOTICE file
 # distributed with this work for additional information
@@ -16,25 +16,10 @@
 # specific language governing permissions and limitations
 # under the License.
 
-# Setting the script to fail if anything goes wrong
-set -e
-
-# This is a helpr script to help merging branches checked out
-# with checkout-PR.sh
-
-ARTEMIS_USER_REMOTE_NAME=${ARTEMIS_USER_REMOTE_NAME:-origin}
-ARTEMIS_APACHE_REMOTE_NAME=${ARTEMIS_APACHE_REMOTE_NAME:-apache}
-ARTEMIS_GITHUB_REMOTE_NAME=${ARTEMIS_GITHUB_REMOTE_NAME:-upstream}
-
-git fetch $ARTEMIS_USER_REMOTE_NAME
-git fetch $ARTEMIS_APACHE_REMOTE_NAME
-git fetch $ARTEMIS_GITHUB_REMOTE_NAME
-
-
-git checkout $1
-
-git pull --rebase $ARTEMIS_APACHE_REMOTE_NAME main
-git checkout $ARTEMIS_APACHE_REMOTE_NAME/main -B main
-
-git merge --no-ff $1 -m "This closes #$*"
-git branch -D $1
+rm -rf CMakeCache.txt
+rm -rf CMakeFiles/
+rm -rf Makefile
+rm -rf cmake_install.cmake
+rm -rf src/main/c/CMakeFiles/
+rm -rf src/main/c/Makefile
+rm -rf src/main/c/cmake_install.cmake
