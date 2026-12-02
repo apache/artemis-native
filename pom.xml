@@ -52,7 +52,7 @@
         <maven.compiler.release>11</maven.compiler.release>
 
         <activemq-surefire-argline>
-            -Dtest.stress.time=${test.stress.time} -Djava.library.path="${activemq.basedir}/target/lib/linux-${os.arch}"
+            -Dtest.stress.time=${test.stress.time} -Djava.library.path="${activemq.basedir}/target/lib/linux-${os.arch}:${activemq.basedir}/target/lib/linux-i686"
         </activemq-surefire-argline>
         <activemq.basedir>${project.basedir}</activemq.basedir>
 
@@ -145,6 +145,17 @@
                                     <commandlineArgs>./scripts/compile-native.sh</commandlineArgs>
                                 </configuration>
                             </execution>
+                            <execution>
+                                <id>build-32</id>
+                                <phase>process-sources</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>bash</executable>
+                                    <commandlineArgs>./scripts/compile-native-32.sh</commandlineArgs>
+                                </configuration>
+                            </execution>
                         </executions>
                     </plugin>
                 </plugins>
@@ -166,7 +177,18 @@
                                 </goals>
                                 <configuration>
                                     <executable>bash</executable>
-                                    <commandlineArgs>./scripts/compile-using-podman.sh</commandlineArgs>
+                                    <commandlineArgs>./scripts/podman-build-test-64.sh</commandlineArgs>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>build-32</id>
+                                <phase>process-sources</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>bash</executable>
+                                    <commandlineArgs>./scripts/podman-build-test-32.sh</commandlineArgs>
                                 </configuration>
                             </execution>
                         </executions>
@@ -190,7 +212,18 @@
                                 </goals>
                                 <configuration>
                                     <executable>bash</executable>
-                                    <commandlineArgs>./scripts/compile-using-docker.sh</commandlineArgs>
+                                    <commandlineArgs>./scripts/docker-build-test-64.sh</commandlineArgs>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>build-32</id>
+                                <phase>process-sources</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>bash</executable>
+                                    <commandlineArgs>./scripts/docker-build-test-32.sh</commandlineArgs>
                                 </configuration>
                             </execution>
                         </executions>

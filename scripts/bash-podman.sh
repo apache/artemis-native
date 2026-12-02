@@ -25,7 +25,7 @@ else
   mkdir -p "target/lib"
 fi
 
-podman build -f src/main/docker/Dockerfile-centos -t artemis-native-builder .
+podman build -f src/main/docker/Dockerfile-debian -t artemis-native-builder .
 # to debug the image
 
 if [[ $OSTYPE == 'darwin'* ]]; then

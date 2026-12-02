@@ -29,17 +29,15 @@ Or you can use the -Ppodman profile with maven:
 $ mvn install -Ppodman
 ```
 
-Alternatively, you can run the related scripts directly to execute the container native compilation only:
+Alternatively, you can run the related scripts directly to build and test the native libraries in containers:
 
 ```bash
-$ ./scripts/compile-using-docker.sh
+$ ./scripts/docker-build-test-64.sh
+$ ./scripts/docker-build-test-32.sh
 ```
 
-or
-
-```bash
-$ ./scripts/compile-using-podman.sh
-```
+If you already have the native libraries cross-compiled on the host under `target/lib`, these scripts will
+reuse them and only run the tests. Otherwise they will compile inside the container first.
 
 
 ## Bare Metal Dependencies
@@ -69,11 +67,12 @@ Once again using Fedora Linux as an example, it would mean that the following pa
 
 - glibc-devel.i686
 - libaio-devel.i686
+- libatomic.i686
 
 
 ### Scripts on Bare Metal
 
-You can use the ./scripts/compile-native.sh script. This script is using cross compilation towards 64 bits and 32 bits from a Linux environment.
+You can use the ./scripts/compile-native.sh and ./scripts/compile-native-32.sh scripts. The 32 bits script is using cross compilation towards 32 bits from a Linux environment.
 
 Note you must first have the java compiler generate the .h header manually by running:
 
@@ -85,6 +84,7 @@ Then call the script to compile the native libs:
 
 ```bash
 $ ./scripts/compile-native.sh
+$ ./scripts/compile-native-32.sh
 ```
 
 Alternatively you can just use the bare-metal profile for maven which combines both of those steps in one operation before running the tests:
@@ -107,7 +107,10 @@ Mailing List:    linux-aio@kvack.org
 
 From the project base directory, run:
 
-```docker build -f src/main/docker/Dockerfile-centos -t artemis-native-builder . && docker run -v $PWD/target/lib:/work/target/lib artemis-native-builder && sudo chown -Rv $USER:$GID target/lib```
+```bash
+./scripts/docker-build-test-64.sh
+./scripts/docker-build-test-32.sh
+```
 
 
 ## Steps to build it manually

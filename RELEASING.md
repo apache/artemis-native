@@ -4,11 +4,12 @@
 ```bash
 git clean -xdf
 ```
-* Compile the native binaries by using the docker image.
+* Compile and test the native binaries by using the docker images.
 
 You will of course need docker installed and running for this:
 ```bash
-MyComputer activemq-artemis-native myuser$ ./scripts/compile-using-docker.sh
+./scripts/docker-build-test-64.sh
+./scripts/docker-build-test-32.sh
 ```
 
 * Build the release locally: mvn clean install -Prelease
