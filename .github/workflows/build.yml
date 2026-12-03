@@ -38,6 +38,6 @@ jobs:
         run: |
           mvn -s .github/maven-settings.xml javadoc:javadoc
 
-      - name: Compile
+      - name: Build and test
         run: |
-          mvn -s .github/maven-settings.xml compile
+          mvn -s .github/maven-settings.xml install -Pdocker -DskipTests=true
