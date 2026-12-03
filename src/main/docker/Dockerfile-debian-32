@@ -29,7 +29,9 @@ RUN apt-get update && apt-get install -qq -y \
     bash cmake make vim g++ \
     libaio1 libaio-dev \
     openjdk-17-jdk \
-    maven curl
+    curl && \
+    curl -fsSL https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz | tar xz -C /opt && \
+    ln -s /opt/apache-maven-3.9.9/bin/mvn /usr/bin/mvn
 
 ADD . /work
 
