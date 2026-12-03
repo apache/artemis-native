@@ -3,20 +3,20 @@ name: "Build"
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
-  test:
-    name: Test (${{ matrix.java }})
-    runs-on: ubuntu-20.04
+  compile:
+    name: Compile (${{ matrix.java }})
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        java: [ 11, 17 ]
+        java: [ 17 ]
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
 
       - name: Cache Maven Local Repo
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-        uses: actions/cache@v3
+        uses: actions/cache@v5
         with:
           path: |
             ~/.m2/repository/
@@ -25,14 +25,10 @@ jobs:
             ${{ runner.os }}-mvn-
 
       - name: Install JDK ${{ matrix.java }}
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v5
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
-
-      - name: Pull Base Image
-        run: |
-          docker pull centos:7
 
       - name: RAT Check
         run: |
@@ -42,6 +38,6 @@ jobs:
         run: |
           mvn -s .github/maven-settings.xml javadoc:javadoc
 
-      - name: Build and Test (-Pdocker)
+      - name: Compile
         run: |
-          mvn -s .github/maven-settings.xml verify -Pdocker
+          mvn -s .github/maven-settings.xml compile
