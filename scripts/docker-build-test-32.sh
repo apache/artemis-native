@@ -25,10 +25,10 @@ docker build -f src/main/docker/Dockerfile-debian-32 -t artemis-native-builder-3
 # The .m2 repository is mapped to avoid re-downloading dependencies.
 if [ -f "$PWD/target/lib/linux-i686/libartemis-native-32.so" ]; then
   echo "Using existing native library from target/lib/linux-i686"
-  docker run --rm -v $PWD/target:/work/target:Z -v $HOME/.m2/repository/:/root/.m2/repository:Z artemis-native-builder-32 bash -c "mvn test && chown -R $(id -u):$(id -g) /work/target/lib"
+  docker run --rm -v $PWD/target:/work/target:Z -v $HOME/.m2/repository/:/root/.m2/repository:Z artemis-native-builder-32 bash -c "mvn test && chown -R $(id -u):$(id -g) /work/target/lib /root/.m2/repository"
 else
   echo "Native library not found, compiling inside the container"
-  docker run --rm -v $PWD/target:/work/target:Z -v $HOME/.m2/repository/:/root/.m2/repository:Z artemis-native-builder-32 bash -c "mvn generate-sources && ./scripts/compile-native.sh && mvn test && chown -R $(id -u):$(id -g) /work/target"
+  docker run --rm -v $PWD/target:/work/target:Z -v $HOME/.m2/repository/:/root/.m2/repository:Z artemis-native-builder-32 bash -c "mvn generate-sources && ./scripts/compile-native.sh && mvn test && chown -R $(id -u):$(id -g) /work/target /root/.m2/repository"
 fi
 
 # you could use it this way
