@@ -18,15 +18,27 @@
 
 # This will build and test the 64bit native library using podman
 
-podman build -f src/main/docker/Dockerfile-debian -t artemis-native-builder .
+./scripts/cleanup-cmake.sh
 
-# The native library is compiled inside the container to match its runtime libraries.
+podman build -f src/main/docker/Dockerfile-fedora -t artemis-native-builder .
+
+# If the native library was already cross-compiled on the host, just run tests.
+# Otherwise, compile inside the container first.
 # The .m2 repository is mapped to avoid re-downloading dependencies.
-if [[ $OSTYPE == 'darwin'* ]]; then
-  # :Z is not working on mac
-  podman run --rm -v $PWD/target/lib:/work/target/lib -v $HOME/.m2/repository/:/root/.m2/repository artemis-native-builder bash -c "mvn generate-sources && rm -f CMakeCache.txt && cmake -DCMAKE_VERBOSE_MAKEFILE=On . && make && mvn test"
+if [ -f "$PWD/target/lib/linux-amd64/libartemis-native-64.so" ]; then
+  echo "Using existing native library from target/lib/linux-amd64"
+  if [[ $OSTYPE == 'darwin'* ]]; then
+    podman run --rm -v $PWD/target:/work/target -v $HOME/.m2/repository/:/root/.m2/repository artemis-native-builder bash -c "mvn test && chown -R $(id -u):$(id -g) /work/target/lib /root/.m2/repository"
+  else
+    podman run --rm -v $PWD/target:/work/target:Z -v $HOME/.m2/repository/:/root/.m2/repository:Z artemis-native-builder bash -c "mvn test && chown -R $(id -u):$(id -g) /work/target/lib /root/.m2/repository"
+  fi
 else
-  podman run --rm -v $PWD/target/lib:/work/target/lib:Z -v $HOME/.m2/repository/:/root/.m2/repository:Z artemis-native-builder bash -c "mvn generate-sources && rm -f CMakeCache.txt && cmake -DCMAKE_VERBOSE_MAKEFILE=On . && make && mvn test"
+  echo "Native library not found, compiling inside the container"
+  if [[ $OSTYPE == 'darwin'* ]]; then
+    podman run --rm -v $PWD/target:/work/target -v $HOME/.m2/repository/:/root/.m2/repository artemis-native-builder bash -c "mvn generate-sources && ./scripts/compile-native.sh && mvn test && chown -R $(id -u):$(id -g) /work/target /root/.m2/repository"
+  else
+    podman run --rm -v $PWD/target:/work/target:Z -v $HOME/.m2/repository/:/root/.m2/repository:Z artemis-native-builder bash -c "mvn generate-sources && ./scripts/compile-native.sh && mvn test && chown -R $(id -u):$(id -g) /work/target /root/.m2/repository"
+  fi
 fi
 
 # you could use it this way
