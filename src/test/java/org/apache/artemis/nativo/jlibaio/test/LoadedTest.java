@@ -15,10 +15,21 @@
  * limitations under the License.
  */
 
-/**
- * This packages handles Linux libaio at a low level.
- * <br>
- * Buffers needs to be specially allocated by {@link org.apache.activemq.artemis.nativo.jlibaio.LibaioContext#newAlignedBuffer(int, int)}
- * as they need to be aligned to 512 or 4096 when using Direct files.
- */
-package org.apache.activemq.artemis.nativo.jlibaio;
+package org.apache.artemis.nativo.jlibaio.test;
+
+import org.apache.artemis.nativo.jlibaio.LibaioContext;
+import org.junit.Assert;
+import org.junit.Assume;
+import org.junit.Test;
+
+public class LoadedTest {
+   private static final String OS = System.getProperty("os.name").toLowerCase();
+   private static final boolean IS_LINUX = OS.startsWith("linux");
+
+   @Test
+   public void testValidateIsLoaded() {
+      Assume.assumeTrue(IS_LINUX);
+      Assert.assertTrue(LibaioContext.isLoaded());
+   }
+
+}

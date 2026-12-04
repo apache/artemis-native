@@ -14,12 +14,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package org.apache.artemis.nativo.jlibaio;
 
-package org.apache.activemq.artemis.nativo.jlibaio;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-public interface SubmitInfo {
+public class NativeLogger {
 
-   void onError(int errno, String message);
+   private static final Logger logger = LoggerFactory.getLogger(NativeLogger.class);
 
-   void done();
+   public static final String PROJECT_PREFIX = "jlibaio";
+
+   private static final int DIFFERENT_VERSION_ID = 163001;
+   private static final String DIFFERENT_VERSION = PROJECT_PREFIX + DIFFERENT_VERSION_ID + " You have a native library with a different version than expected";
+
+   public final static void incompatibleNativeLibrary() {
+       logger.warn(DIFFERENT_VERSION);
+   }
 }

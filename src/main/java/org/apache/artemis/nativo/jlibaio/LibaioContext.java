@@ -14,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.apache.activemq.artemis.nativo.jlibaio;
+package org.apache.artemis.nativo.jlibaio;
 
 import java.io.Closeable;
 import java.io.File;
@@ -57,7 +57,7 @@ public class LibaioContext<Callback extends SubmitInfo> implements Closeable {
    /**
     * The Native layer will look at this version.
     */
-   private static final int EXPECTED_NATIVE_VERSION = 200;
+   private static final int EXPECTED_NATIVE_VERSION = 300;
 
    private static boolean loaded = false;
 

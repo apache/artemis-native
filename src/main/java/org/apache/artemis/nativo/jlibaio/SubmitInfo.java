@@ -15,21 +15,11 @@
  * limitations under the License.
  */
 
-package org.apache.activemq.artemis.nativo.jlibaio.test;
+package org.apache.artemis.nativo.jlibaio;
 
-import org.apache.activemq.artemis.nativo.jlibaio.LibaioContext;
-import org.junit.Assert;
-import org.junit.Assume;
-import org.junit.Test;
+public interface SubmitInfo {
 
-public class LoadedTest {
-   private static final String OS = System.getProperty("os.name").toLowerCase();
-   private static final boolean IS_LINUX = OS.startsWith("linux");
+   void onError(int errno, String message);
 
-   @Test
-   public void testValidateIsLoaded() {
-      Assume.assumeTrue(IS_LINUX);
-      Assert.assertTrue(LibaioContext.isLoaded());
-   }
-
+   void done();
 }
