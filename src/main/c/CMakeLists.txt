@@ -81,7 +81,7 @@ message(STATUS "Using the following libaio library for linking: ${LIBAIO_LIB}")
 
 INCLUDE_DIRECTORIES(. ${JNI_INCLUDE_DIRS} ../../../target/include)
 
-find_file(HAS_INCLUDE NAMES org_apache_activemq_artemis_nativo_jlibaio_LibaioContext.h PATHS ../../../target/include/)
+find_file(HAS_INCLUDE NAMES org_apache_artemis_nativo_jlibaio_LibaioContext.h PATHS ../../../target/include/)
 if(NOT HAS_INCLUDE)
   message(FATAL_ERROR "please execute `mvn generate-sources` from the command line")
 endif()

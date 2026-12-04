@@ -125,9 +125,9 @@ scm.tag=1.4.0
 Give the staging repository contents a quick inspection using the content navigation area at
 https://repository.apache.org/#stagingRepositories.
 If everything looks good close the staging repo using the "Close" button on ASF Nexus, locking it from further modification and exposing its contents at a staging URL to allow testing.
-Set a description such as "activemq-artemis-native-<version> (RC1)" while closing.
+Set a description such as "artemis-native-<version> (RC1)" while closing.
 
-Note the staging repo URL, of form `https://repository.apache.org/content/repositories/orgapacheactivemq-<repo-id>`
+Note the staging repo URL, of form `https://repository.apache.org/content/repositories/orgapacheartemis-<repo-id>`
 
 ## Maven central distribution
 
@@ -144,17 +144,14 @@ Once all the artifacts are staged send an email to `dev@artemis.apache.org`.
 It should have a subject like:
 
 ```
-[VOTE] ActiveMQ Artemis Native <version>
+[VOTE] Artemis Native <version>
 ```
 
 Here is an example for the body of the message.
 Be sure to identify the approximate date that the vote will end which should be *three business days* from when this email is sent.
 
 ```
-I would like to propose an ActiveMQ Artemis Native <version> release.
-
-* Source and binary distributions:
-https://dist.apache.org/repos/dist/dev/artemis/activemq-artemis-native/<version>/
+I would like to propose an Artemis Native <version> release.
 
 * Maven staging repository:
 https://repository.apache.org/content/repositories/orgapacheactivemq-<repoID>
@@ -211,12 +208,6 @@ Then promote the dist _dev_ area files to the dist _release_ area to allow them 
 
 NOTE: This can only be done by a PMC member.
 
-```sh
-svn cp -m "add files for activemq-artemis-native-${CURRENT-RELEASE}" https://dist.apache.org/repos/dist/dev/artemis/activemq-artemis-native/${CURRENT-RELEASE} https://dist.apache.org/repos/dist/release/artemis/activemq-artemis-native/${CURRENT-RELEASE}
-```
-
-## Send Announcement Email
-
 Once the release is available send an email to `announce@apache.org`, `users@artemis.apache.org` & `dev@artemis.apache.org` with a subject like:
 
 ```
@@ -234,16 +225,6 @@ This release includes:
 
 Many thanks to all those who contributed to this release!
 ```
-
-## Clean Dist Area
-
-Only the current releases should be mirrored. Older releases must be cleared:
-
-```sh
-svn rm -m "clean out older release" https://dist.apache.org/repos/dist/release/artemis/activemq-artemis-native/${OLD-RELEASE}
-```
-
-Older releases will be available at https://archive.apache.org/dist/artemis/activemq-artemis-native/.
 
 ## Update Apache Release Data
 

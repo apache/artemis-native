@@ -17,8 +17,8 @@
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>org.apache.activemq</groupId>
-    <artifactId>activemq-artemis-native</artifactId>
+    <groupId>org.apache.artemis</groupId>
+    <artifactId>artemis-native</artifactId>
     <packaging>bundle</packaging>
     <version>2.1.0-SNAPSHOT</version>
 
@@ -50,10 +50,10 @@
         <maven.compiler.target>11</maven.compiler.target>
         <maven.compiler.release>11</maven.compiler.release>
 
-        <activemq-surefire-argline>
-            -Dtest.stress.time=${test.stress.time} -Djava.library.path="${activemq.basedir}/target/lib/linux-${os.arch}:${activemq.basedir}/target/lib/linux-i686"
-        </activemq-surefire-argline>
-        <activemq.basedir>${project.basedir}</activemq.basedir>
+        <artemis-surefire-argline>
+            -Dtest.stress.time=${test.stress.time} -Djava.library.path="${artemis.basedir}/target/lib/linux-${os.arch}:${artemis.basedir}/target/lib/linux-i686"
+        </artemis-surefire-argline>
+        <artemis.basedir>${project.basedir}</artemis.basedir>
 
         <maven.test.failure.ignore>false</maven.test.failure.ignore>
         <maven.test.redirectTestOutputToFile>false</maven.test.redirectTestOutputToFile>
@@ -69,7 +69,7 @@
     <distributionManagement>
         <site>
             <!-- this needs to match a server in your settings.xml with upload settings -->
-            <id>activemq-website</id>
+            <id>artemis-website</id>
             <!-- set the staging.siteURL in your ~/.m2/settings.xml in a release or other profile -->
             <url>${staging.siteURL}/maven/${project.version}</url>
             <!--<url>${site-repo-url}</url>-->
@@ -301,7 +301,7 @@
                         <testFailureIgnore>${maven.test.failure.ignore}</testFailureIgnore>
                         <runOrder>alphabetical</runOrder>
                         <redirectTestOutputToFile>${maven.test.redirectTestOutputToFile}</redirectTestOutputToFile>
-                        <argLine>${activemq-surefire-argline}</argLine>
+                        <argLine>${artemis-surefire-argline}</argLine>
                         <systemPropertyVariables>
                             <org.slf4j.simpleLogger.defaultLogLevel>TRACE</org.slf4j.simpleLogger.defaultLogLevel>
                         </systemPropertyVariables>
@@ -329,7 +329,7 @@
                     <groupId>org.apache.rat</groupId>
                     <artifactId>apache-rat-plugin</artifactId>
                     <configuration>
-                        <reportFile>${activemq.basedir}/ratReport.txt</reportFile>
+                        <reportFile>${artemis.basedir}/ratReport.txt</reportFile>
                         <excludes>
                             <exclude>.github/workflows/*.yml</exclude>
                             <exclude>.travis.yml</exclude>
@@ -346,37 +346,19 @@
                             <exclude>**/*.jceks</exclude>
                             <exclude>**/*.jks</exclude>
                             <exclude>**/xml.xsd</exclude>
-                            <exclude>**/org/apache/activemq/artemis/utils/json/**</exclude>
-                            <exclude>**/org/apache/activemq/artemis/utils/Base64.java</exclude>
                             <exclude>**/.settings/**</exclude>
                             <exclude>**/.project</exclude>
                             <exclude>**/.classpath</exclude>
                             <exclude>**/.editorconfig</exclude>
-                            <exclude>**/.checkstyle</exclude>
                             <exclude>**/.factorypath</exclude>
-                            <exclude>**/org.apache.activemq.artemis.cfg</exclude>
-                            <exclude>**/nb-configuration.xml</exclude>
-                            <!-- activemq5 unit tests exclude -->
-                            <exclude>**/*.data</exclude>
-                            <exclude>**/*.bin</exclude>
-                            <exclude>**/src/test/resources/keystore</exclude>
                             <exclude>**/*.log</exclude>
                             <exclude>**/*.redo</exclude>
-
-                            <!-- NPM files -->
-                            <exclude>**/node/**</exclude>
-                            <exclude>**/node_modules/**</exclude>
-                            <exclude>**/package.json</exclude>
-                            <exclude>**/npm-shrinkwrap.json</exclude>
-
-                            <!-- Build time overlay folder -->
-                            <exclude>**/overlays/**</exclude>
 
                             <!-- things from cmake on the native build -->
                             <exclude>**/CMakeFiles/</exclude>
                             <exclude>**/Makefile</exclude>
                             <exclude>**/cmake_install.cmake</exclude>
-                            <exclude>artemis-libaio/src/main/c/org_apache_activemq_artemis_jlibaio_LibaioContext.h</exclude>
+                            <exclude>artemis-libaio/src/main/c/org_apache_artemis_jlibaio_LibaioContext.h</exclude>
                             <exclude>**/dependency-reduced-pom.xml</exclude>
 
                         </excludes>

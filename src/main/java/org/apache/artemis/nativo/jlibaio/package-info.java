@@ -14,21 +14,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.apache.activemq.artemis.nativo.jlibaio;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-public class NativeLogger {
-
-   private static final Logger logger = LoggerFactory.getLogger(NativeLogger.class);
-
-   public static final String PROJECT_PREFIX = "jlibaio";
-
-   private static final int DIFFERENT_VERSION_ID = 163001;
-   private static final String DIFFERENT_VERSION = PROJECT_PREFIX + DIFFERENT_VERSION_ID + " You have a native library with a different version than expected";
-
-   public final static void incompatibleNativeLibrary() {
-       logger.warn(DIFFERENT_VERSION);
-   }
-}
+/**
+ * This packages handles Linux libaio at a low level.
+ * <br>
+ * Buffers needs to be specially allocated by {@link org.apache.artemis.nativo.jlibaio.LibaioContext#newAlignedBuffer(int, int)}
+ * as they need to be aligned to 512 or 4096 when using Direct files.
+ */
+package org.apache.artemis.nativo.jlibaio;
