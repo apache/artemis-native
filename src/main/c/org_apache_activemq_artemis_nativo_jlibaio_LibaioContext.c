@@ -830,7 +830,9 @@ JNIEXPORT void JNICALL Java_org_apache_artemis_nativo_jlibaio_LibaioContext_bloc
                 lastFile = iocbp->aio_fildes;
                 if (fdatasync(lastFile) < 0) {
                     int sync_errno = errno;
-                    jstring jstrError = (*env)->NewStringUTF(env, strerror(sync_errno));
+                    char err_msg[256];
+                    snprintf(err_msg, sizeof(err_msg), "fdatasync failed on fd=%d: %s", lastFile, strerror(sync_errno));
+                    jstring jstrError = (*env)->NewStringUTF(env, err_msg);
                     if (iocbp->data != NULL) {
                         (*env)->CallVoidMethod(env, (jobject)(iocbp->data), errorMethod, (jint)(sync_errno), jstrError);
                     }

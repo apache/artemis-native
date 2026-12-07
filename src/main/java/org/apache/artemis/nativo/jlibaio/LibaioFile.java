@@ -51,6 +51,10 @@ public final class LibaioFile<Callback extends SubmitInfo> implements AutoClosea
       return LibaioContext.lock(fd);
    }
 
+   public int getFd() {
+      return fd;
+   }
+
    @Override
    public void close() throws IOException {
       open = false;
