@@ -65,7 +65,7 @@ mvn clean release:prepare -DautoVersionSubmodules=true -Prelease -Pdocker
 You could optionally set `pushChanges=false` so the version commit and tag won't be pushed upstream (you would have to do it yourself):
 
 ```sh
-
+mvn clean release:prepare -DautoVersionSubmodules=true -DpushChanges=false -Prelease -Pdocker
 ```
 
 When prompted make sure the next is a major release. Example:
