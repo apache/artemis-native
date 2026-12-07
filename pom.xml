@@ -144,17 +144,6 @@
                                     <commandlineArgs>./scripts/compile-native.sh</commandlineArgs>
                                 </configuration>
                             </execution>
-                            <execution>
-                                <id>build-32</id>
-                                <phase>process-sources</phase>
-                                <goals>
-                                    <goal>exec</goal>
-                                </goals>
-                                <configuration>
-                                    <executable>bash</executable>
-                                    <commandlineArgs>./scripts/compile-native-32.sh</commandlineArgs>
-                                </configuration>
-                            </execution>
                         </executions>
                     </plugin>
                 </plugins>
@@ -179,17 +168,6 @@
                                     <commandlineArgs>./scripts/podman-build-test-64.sh</commandlineArgs>
                                 </configuration>
                             </execution>
-                            <execution>
-                                <id>build-32</id>
-                                <phase>process-sources</phase>
-                                <goals>
-                                    <goal>exec</goal>
-                                </goals>
-                                <configuration>
-                                    <executable>bash</executable>
-                                    <commandlineArgs>./scripts/podman-build-test-32.sh</commandlineArgs>
-                                </configuration>
-                            </execution>
                         </executions>
                     </plugin>
                 </plugins>
@@ -212,17 +190,6 @@
                                 <configuration>
                                     <executable>bash</executable>
                                     <commandlineArgs>./scripts/docker-build-test-64.sh</commandlineArgs>
-                                </configuration>
-                            </execution>
-                            <execution>
-                                <id>build-32</id>
-                                <phase>process-sources</phase>
-                                <goals>
-                                    <goal>exec</goal>
-                                </goals>
-                                <configuration>
-                                    <executable>bash</executable>
-                                    <commandlineArgs>./scripts/docker-build-test-32.sh</commandlineArgs>
                                 </configuration>
                             </execution>
                         </executions>
@@ -441,8 +408,12 @@
                 <extensions>true</extensions>
                 <configuration>
                     <instructions>
-                        <!-- Adding Bundle-NativeCode to allow loading library from bundle. The asterisk at the end is important, so bundle resolves also without a matching library, e.g. on Windows. -->
+                        <!--
+                        If you need to include libartemis-native-32.so, replace the Bundle-NativeCode below with the following:
+
                         <Bundle-NativeCode>lib/linux-i686/libartemis-native-32.so; osname=Linux; processor=x86, lib/linux-x86_64/libartemis-native-64.so; osname=Linux; processor=x86-64, *</Bundle-NativeCode>
+                         -->
+                        <Bundle-NativeCode>lib/linux-x86_64/libartemis-native-64.so; osname=Linux; processor=x86-64, *</Bundle-NativeCode>
                     </instructions>
                 </configuration>
             </plugin>
@@ -461,6 +432,8 @@
             <plugin>
                 <artifactId>maven-resources-plugin</artifactId>
                 <executions>
+                    <!-- If you need to include libartemis-native-32.so, uncomment the following: -->
+                    <!--
                     <execution>
                         <id>copy-resources-i686</id>
                         <phase>compile</phase>
@@ -479,6 +452,7 @@
                             </resources>
                         </configuration>
                     </execution>
+                    -->
                     <execution>
                         <id>copy-resources-x86_64</id>
                         <phase>compile</phase>
