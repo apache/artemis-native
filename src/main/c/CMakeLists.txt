@@ -86,7 +86,7 @@ if(NOT HAS_INCLUDE)
   message(FATAL_ERROR "please execute `mvn generate-sources` from the command line")
 endif()
 
-ADD_LIBRARY(artemis-native SHARED org_apache_activemq_artemis_nativo_jlibaio_LibaioContext.c exception_helper.h)
+ADD_LIBRARY(artemis-native SHARED org_apache_artemis_nativo_jlibaio_LibaioContext.c exception_helper.h)
 
 target_link_libraries(artemis-native ${LIBAIO_LIB})
 

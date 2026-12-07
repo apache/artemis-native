@@ -65,19 +65,18 @@ mvn clean release:prepare -DautoVersionSubmodules=true -Prelease -Pdocker
 You could optionally set `pushChanges=false` so the version commit and tag won't be pushed upstream (you would have to do it yourself):
 
 ```sh
-mvn clean release:prepare -DautoVersionSubmodules=true -DpushChanges=false -Prelease -Pdocker
+
 ```
 
 When prompted make sure the next is a major release. Example:
 
 ```
-[INFO] Checking dependencies and plugins for snapshots ...
-What is the release version for "ActiveMQ Artemis Parent"? (org.apache.activemq:artemis-pom) 1.4.0: :
-What is SCM release tag or label for "ActiveMQ Artemis Parent"? (org.apache.activemq:artemis-pom) artemis-pom-1.4.0: : 1.4.0
-What is the new development version for "ActiveMQ Artemis Parent"? (org.apache.activemq:artemis-pom) 1.4.1-SNAPSHOT: : 1.5.0-SNAPSHOT
+What is the release version for "Apache Artemis Native"? (artemis-native) 3.0.0: 
+What is the SCM release tag or label for "Apache Artemis Native"? (artemis-native) artemis-native-3.0.0: 3.0.0
+What is the new development version for "Apache Artemis Native"? (artemis-native) 3.0.1-SNAPSHOT: 3.1.0-SNAPSHOT
 ```
 
-Otherwise snapshots will be created at 1.4.1 and forgotten. (Unless we ever release 1.4.1 on that example).
+Otherwise snapshots will be created at 3.0.1 and forgotten. (Unless we ever release 3.0.1 on that example).
 
 For more information look at the prepare plugin:
 
@@ -154,7 +153,7 @@ Be sure to identify the approximate date that the vote will end which should be 
 I would like to propose an Artemis Native <version> release.
 
 * Maven staging repository:
-https://repository.apache.org/content/repositories/orgapacheactivemq-<repoID>
+https://repository.apache.org/content/repositories/orgapacheartemis-<repoID>
 
 It is tagged in the source repo as <version>.
 
@@ -174,7 +173,7 @@ Rules for the Apache voting process are stipulated at https://www.apache.org/fou
 Assuming the vote is successful send an email to `dev@artemis.apache.org` with a subject like:
 
 ```
-[RESULT] [VOTE] ActiveMQ Artemis Native <version>
+[RESULT] [VOTE] Artemis Native <version>
 ```
 
 Here is an example for the body of the message:
@@ -211,13 +210,13 @@ NOTE: This can only be done by a PMC member.
 Once the release is available send an email to `announce@apache.org`, `users@artemis.apache.org` & `dev@artemis.apache.org` with a subject like:
 
 ```
-[ANNOUNCE] ActiveMQ Artemis Native <version> Released
+[ANNOUNCE] Artemis Native <version> Released
 ```
 
 Here is an example for the body of the message:
 
 ```
-I'm pleased to announce the release of ActiveMQ Artemis Native <version>.
+I'm pleased to announce the release of Artemis Native <version>.
 
 This release includes:
 
