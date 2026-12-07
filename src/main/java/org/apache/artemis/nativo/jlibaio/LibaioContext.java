@@ -45,7 +45,7 @@ import org.slf4j.LoggerFactory;
  */
 public class LibaioContext<Callback extends SubmitInfo> implements Closeable {
    /* Notice: After making changes to the native interface, mvn 'generate-sources' must occur at least once to generate the updated include file.
-      This is because the maven compiler plugin is the one generating org_apache_activemq_artemis_native_jlibaio_LibaioContext.h
+      This is because the maven compiler plugin is the one generating org_apache_artemis_native_jlibaio_LibaioContext.h
       So that file needs to be updated before Cmake comes along to compile the module.
       This normally happens as needed in the regular mvn build, so if you use e.g 'mvn clean install -Ppodman' then no extra step is needed,
       specific attention is only required if you e.g run the build scripts directly yourself. */
@@ -93,6 +93,10 @@ public class LibaioContext<Callback extends SubmitInfo> implements Closeable {
          if (loadLibrary(library)) {
             loaded = true;
             if (System.getProperty("org.apache.activemq.artemis.native.jlibaio.FORCE_SYSCALL") != null) {
+               // for compatibility
+               LibaioContext.setForceSyscall(true);
+            }
+            if (System.getProperty("org.apache.artemis.native.jlibaio.FORCE_SYSCALL") != null) {
                LibaioContext.setForceSyscall(true);
             }
             Runtime.getRuntime().addShutdownHook(new Thread() {
