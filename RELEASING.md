@@ -155,6 +155,12 @@ I would like to propose an Artemis Native <version> release.
 * Maven staging repository:
 https://repository.apache.org/content/repositories/orgapacheartemis-<repoID>
 
+* Source release:
+https://dist.apache.org/repos/dist/dev/artemis/artemis-native/<release>
+
+* Release notes:
+<link from JIRA for the release notes>
+
 It is tagged in the source repo as <version>.
 
 This vote will stay open until at least <3-business-days-from-now>.
