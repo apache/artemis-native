@@ -296,39 +296,19 @@
                     <groupId>org.apache.rat</groupId>
                     <artifactId>apache-rat-plugin</artifactId>
                     <configuration>
-                        <reportFile>${artemis.basedir}/ratReport.txt</reportFile>
-                        <excludes>
-                            <exclude>.github/workflows/*.yml</exclude>
-                            <exclude>.travis.yml</exclude>
-                            <exclude>**/footer.html</exclude>
-                            <exclude>**/*.txt</exclude>
-                            <exclude>**/*.md</exclude>
-                            <exclude>etc/ide-settings/**</exclude>
-                            <exclude>docs/**/*.json</exclude>
-                            <exclude>docs/**/_book/</exclude>
-                            <exclude>**/target/</exclude>
-                            <exclude>**/META-INF/services/*</exclude>
-                            <exclude>**/META-INF/MANIFEST.MF</exclude>
-                            <exclude>**/*.iml</exclude>
-                            <exclude>**/*.jceks</exclude>
-                            <exclude>**/*.jks</exclude>
-                            <exclude>**/xml.xsd</exclude>
-                            <exclude>**/.settings/**</exclude>
-                            <exclude>**/.project</exclude>
-                            <exclude>**/.classpath</exclude>
-                            <exclude>**/.editorconfig</exclude>
-                            <exclude>**/.factorypath</exclude>
-                            <exclude>**/*.log</exclude>
-                            <exclude>**/*.redo</exclude>
+                        <outputFile>${artemis.basedir}/ratReport.txt</outputFile>
+                        <inputExcludes>
+                            <inputExclude>.github/workflows/*.yml</inputExclude>
+                            <inputExclude>**/*.txt</inputExclude>
+                            <inputExclude>**/*.md</inputExclude>
+                            <inputExclude>**/target/</inputExclude>
 
                             <!-- things from cmake on the native build -->
-                            <exclude>**/CMakeFiles/</exclude>
-                            <exclude>**/Makefile</exclude>
-                            <exclude>**/cmake_install.cmake</exclude>
-                            <exclude>artemis-libaio/src/main/c/org_apache_artemis_jlibaio_LibaioContext.h</exclude>
-                            <exclude>**/dependency-reduced-pom.xml</exclude>
+                            <inputExclude>**/CMakeFiles/</inputExclude>
+                            <inputExclude>**/Makefile</inputExclude>
+                            <inputExclude>**/cmake_install.cmake</inputExclude>
 
-                        </excludes>
+                        </inputExcludes>
                     </configuration>
                 </plugin>
                 <plugin>
