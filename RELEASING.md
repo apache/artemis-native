@@ -1,5 +1,7 @@
 # A check list of things to be done before a release.
 
+* Verify the NOTICE copyright has the correct year in place.
+
 * Ensure you have an empty just checked out folder out of git. Optionally you could apply git clean:
 ```bash
 git clean -xdf
